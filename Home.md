@@ -1,13 +1,11 @@
 # App 本地化
 
-[TOC]
-
 ## 一. 语言配置
 
 无论本地化文本、图片、xib/storyboard，都需要配置本地化的语言，操作步骤如图：
-    ![AppLocalize_01](https://i.imgur.com/VoVUL1v.png)
+    ![图例](https://i.imgur.com/VoVUL1v.png)
 点击“+”之后弹出对话框如图：
-    ![AppLocalize_02](https://i.imgur.com/66uhTdC.png)
+    ![图例](https://i.imgur.com/66uhTdC.png)
 Main.storyboard和LaunchScreen.storyboard至少选择一个，如果选择的文件无用，那么在Finish之后删除即可。否则添加语言配置不成功。
 
 ## 二. 应用程序名称
@@ -18,7 +16,7 @@ Main.storyboard和LaunchScreen.storyboard至少选择一个，如果选择的�
     ![图例](https://i.imgur.com/3o43NoA.png)
 
 1. 生成相应的语言文件：选中InfoPlist.strings文件 -> File Inspection（Xcode右侧面板的文件检查器) -> 勾选相应的语言文件，InfoPlist.strings下会多出相应的语言文件 如图：
-   ![图例](https://i.imgur.com/k2DKdzZ.png)
+   ![图例](https://i.imgur.com/3o43NoA.png?1)
 
 1. 在相应的语言文件中添加本地化的文本（key/value形式）， 如图：
     ![图例](https://i.imgur.com/dd9qCVl.png)
@@ -73,9 +71,12 @@ Main.storyboard和LaunchScreen.storyboard至少选择一个，如果选择的�
 
 ## 五. 启动图
 
-   iOS 启动图配置有三种方式：①导入图片文件，并且配置Info.plist,② Launch Image Source (Assets),③ LaunchScreen File。但是第② 种暂不支持本地化。
+   iOS 启动图配置有三种方式：①导入图片文件，并且配置Info.plist,② Launch Image Source (Assets),③ LaunchScreen File。但是第② 种暂不支持本地化。**启动图可行的两种方式，都依赖于Info.plist文件的配置。**
 
-* 引入图片文件且配置Info.plist：首先将Launch Screen File置空，不选择Launch Image Source (Asset)。此方法类似图片的本地化，额外的需要在Info.plist文件中配置，此方法需要图片较多，以一种设备大小举例如下：
+* 引入图片文件且配置Info.plist
+    1. 首先将Launch Screen File置空，并且不选择Launch Image Source (Asset)
+    1. 此方法类似图片的本地化（本地化图片文件），额外的需要在Info.plist文件中配置，
+    1. 图片规格和plist配置结构（类比Assets中的 Launch Image），可以在Assets中配置Launch Image后，App运行时打印info.plist 查看 ，举例如下：
 
    ``` xml
    <key>UILaunchImages</key>
@@ -93,34 +94,62 @@ Main.storyboard和LaunchScreen.storyboard至少选择一个，如果选择的�
     </array>
    ```
 
-*注意：目前手机只有iPhone plus(5.5)和iPhone X 支持横屏启动图配置，其它设备默认加载竖图，具体查看Assets中的LaunchImages可配置的启动图。如果要想所有设备支持横屏启动图，需要用LaunchScreen（iOS 8以上系统）*
+*注意：目前手机只有iPhone plus(5.5)和iPhone X **额外**持横屏启动图配置，其它设备默认加载竖图，具体查看Assets中的LaunchImages可配置的启动图。*
 
 * LaunchScreen File
-    1. 本地化资源文件：选中LaunchScreen.storyboard ->  File Inspection（Xcode右侧面板的文件检查器) -> Localize 如图：
-    ![图例](https://i.imgur.com/uTbzlUG.png)
-    1. 生成相应的语言文件：选中图片文件 -> File Inspection（Xcode右侧面板的文件检查器) -> 勾选相应的语言文件，图片文件下会多出相应的语言文件 如图：
-        ![图例](https://i.imgur.com/iX7sVVd.jpg)
+    1. 本地化LaunchScreen.storyboard，类似本地化图片文件步骤，经测试此方法不可行（不能根据系统语言环境自动加载对应的本地化文件），猜测苹果不赞成不支持本地化，普通的xib/storyboard文件也不支持图片的本地化（参见下一节：六. xib/storyboard）。
 
-    1. 如果显示的是字符串文件而不是xib或者storyboard,那么可在File Inspection（Xcode右侧面板的文件检查器) ->localization -> 右边箭头切换，如图
-        ![图例](https://i.imgur.com/cTVeJKk.png)
-    1. 根据需要在不同的LaunchScreen.storyboard中设置启动图。如果为修改某一文本的话，可留下base,把其它环境切换修改为字符串（.strings）类型,在语言环境字符串文件中设置显示的文本。
+    1. 创建两个LaunchScreen.文件，一个文件名为LaunchScreen-English，一个文件名LaunchScreen-Chinese，参考应用程序名称本地化，在InfoPlist.strings 配置Info.plist,如下：
 
-
+        ``` objc
+        "UILaunchStoryboardName" = "LaunchScreen-Chinese";
+        "UILaunchStoryboardName" = "LaunchScreen-English";
+        ```
 
 ## 六. xib/storyboard
-     本地化方法类似LaunchScreen File，但是xib/storyboard 元素较多，内容也较复杂。每次控件内容的修改都要同步到其它语言环境上，致此，有两个方法
-     1.可以在修改其中一种语言环境界面上的元素之后（最好暂存一下，以防后续操作失败），去不断的勾选另外语言环境的文件类型切换，去重新生成，如图
-        ![图例](https://i.imgur.com/cTVeJKk.png)
-    
 
-     1. 用工具根据一种语言环境，生成另一种语言环境
-     进入第一个xib文件的目录：
-/Users/egembeddedeggeneral/Documents/EG/CamToScan/CamToScan/ViewController/en.lproj
-2. 用ibtool产生一个.strings文件：
-ibtool --generate-stringsfile MainTabViewController.strings MainTabViewController.xib
-3. 修改.strings文件中的字符串
-4. 用ibtool把新的字符串文件写入新的xib文件：
-ibtool --strings-file MainTabViewController.strings --write ../zh-Hans.lproj/MainTabViewController.xib MainTabViewController.xib
+本地化XXX.storyboard，操作步骤与本地化图片文件相同，但是storyboard内容的本地化发现只支持文本，并且xib/storyboard 元素较多，内容也较复杂。每次控件内容的修改都要同步到其它语言环境上。整理方法如下：
 
+1. 可以在修改Base环境界面上的元素之后（最好暂存一下，以防后续操作失败），先勾选掉其它语言环境的文件，再勾选切换重新生成（Replace file）storyboard，但是需要**重新**填写每种语言的本地化文本。如图
+    ![图例](https://i.imgur.com/cTVeJKk.png)
 
-## 七. 工程目录下文件目录
+1. 可以Base文件中查看ObjectID，在原来语言文件的基础之上，对新添加控件依据格式进行**补充**整理：
+        ``` objc
+        /* Class = "UILabel"; text = "Label"; ObjectID = "fSz-Ci-UcW"; */
+        "fSz-Ci-UcW.text" = "Label";
+        ```
+1. 终端利用工具ibtool,此方法类似第1条的重新勾选Replace file，都需要重新填写本地化文本
+
+    * 进入Base.lproj文件的目录：
+
+    * 用命令行工具ibtool根据Base文件产生一个.strings文件，对比新的.strings文件，在原来语言文件的基础之上，对新添加控件依据格式进行**补充**整理，命令举例如下
+
+        ``` command line
+        ibtool Main.storyboard --generate-strings-file ./temp.strings
+
+        ```
+    * 修改.strings文件中的字符串，类似重新填写本地化文本的操作
+
+    * 用命令行工具ibtool根据字符串文件重新生成对应语言的storyboard，命令举例如下
+        ``` command line
+        ibtool --strings-file temp.strings --write ../zh-Hans.lproj/Main.storyboard Main.storyboard
+        ```
+
+1. 利用脚本保持Base和其它语言环境的本地化UI元素一致：[脚本文件][2]
+      此方法[参考文章][3]，在TARGETS -> Build Phases ->  Run Script（没有可以左上角“+”）增添脚本代码
+      ``` shell
+    python  脚本本地路径()  storyboard/xib路径(会自动遍历和查找子目录)
+    ```
+1. 链接到代码中利用代码本地化（类似文本本地化）
+
+## 七. 后记
+
+工程目录：每种语言都有自己的文件夹xx.lproj，加载资源时从相应语言文件夹下加载。
+
+[本地化官方文档地址][1]
+
+[1]: https://developer.apple.com/library/content/documentation/MacOSX/Conceptual/BPInternational/LocalizingYourApp/LocalizingYourApp.html
+
+[2]:https://raw.githubusercontent.com/mokai/iOS-i18n/master/i18n/RunScript/AutoGenStrings.py
+
+[3]:http://blog.csdn.net/VictorMoKai/article/details/48894873
